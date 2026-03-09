@@ -6,6 +6,8 @@ The goal of the project is to transform raw e-commerce transaction data into an 
 
 The pipeline models **orders, returns, products, and historical pricebooks**, and produces a fact table suitable for BI tools such as **Power BI**.
 
+**Live documentation: https://ealmiras.github.io/ecommerce_sales_mart/**
+
 ---
 
 # Architecture
