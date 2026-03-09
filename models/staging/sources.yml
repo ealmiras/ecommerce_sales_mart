@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw
+    database: dbt-portfolio-489116
+    schema: raw
+    tables:
+      - name: orders
+        config:
+          freshness:
+            warn_after: {count: 1, period: day}
+            error_after: {count: 2, period: day}
+
+      - name: returns
+        config:
+          freshness:
+            warn_after: {count: 1, period: day}
+            error_after: {count: 2, period: day}
+            
+      - name: products
+      - name: pricebook

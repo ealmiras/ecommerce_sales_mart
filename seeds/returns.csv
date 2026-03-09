@@ -1,0 +1,3 @@
+order_id,return_date,product_id,customer_email,sales_channel,returned_qty,rmv_eur
+1001,2024-02-10,P001,a@example.com,web,1,110
+1003,2024-02-12,P003,c@example.com,web,1,75

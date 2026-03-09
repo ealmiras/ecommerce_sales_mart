@@ -1,0 +1,32 @@
+
+name: 'sales_mart'
+version: '1.0.0'
+
+flags:
+  bigquery_use_batch_source_freshness: true
+
+profile: 'sales_mart'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+models:
+  sales_mart:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  sales_mart:
+    +schema: raw

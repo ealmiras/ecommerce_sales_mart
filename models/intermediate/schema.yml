@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_pricebook_validity
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+
+      - name: valid_from
+        tests:
+          - not_null
+
+      - name: valid_to
+        tests:
+          - not_null

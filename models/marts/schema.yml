@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_product
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_channel
+    columns:
+      - name: sales_channel
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_order_lines
+    description: >
+      Fact table representing order and return transactions.
+      Orders have positive quantities and returns have negative quantities.
+
+    columns:
+      - name: order_line_key
+        description: Unique surrogate key for each transaction row.
+        tests:
+          - not_null
+          - unique
+
+      - name: transaction_date
+        description: Date of the order or return.
+
+      - name: product_id
+        description: Product identifier.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+
+      - name: net_qty
+        description: Signed quantity. Orders positive, returns negative.
+
+      - name: net_revenue
+        description: Revenue after discounts and markdowns. Returns are negative.
+
+      - name: sales_channel
+        description: Sales channel of the transaction - web or marketplace.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_channel')
+                field: sales_channel
+
+      - name: pricebook_price
+        description: Price from the historical pricebook valid at the transaction date.
+        tests:
+          - not_null

@@ -1,0 +1,4 @@
+order_id,order_date,product_id,customer_email,sales_channel,qty,gmv_eur,disc_eur,markdown_eur,tax_eur,shipping_eur,whs_cost_eur
+1001,2024-02-05,P001,a@example.com,web,2,220,10,0,22,5,120
+1002,2024-02-06,P002,b@example.com,marketplace,1,115,0,0,11.5,0,70
+1003,2024-02-07,P003,c@example.com,web,3,225,10,5,22.5,7,120
